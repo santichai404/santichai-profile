@@ -40,7 +40,8 @@ export function Navbar() {
           href="#home"
           className="text-lg font-semibold tracking-tight text-primary"
         >
-          SY
+          {profile.firstName[0]}
+          {profile.lastName[0]}
         </a>
 
         <nav className="hidden md:flex items-center gap-8">
