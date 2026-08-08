@@ -22,7 +22,7 @@ export function Projects() {
                 type="button"
                 onClick={() => setSelected(project)}
                 aria-label={`${project.name} details`}
-                className="group flex h-full w-full flex-col rounded-xl border border-border bg-surface p-6 text-left shadow-card transition-all duration-200 hover:-translate-y-1 hover:shadow-card-hover"
+                className="group flex h-full w-full flex-col rounded-xl border border-border bg-surface p-6 text-left shadow-card transition-all duration-200 hover:-translate-y-1 hover:shadow-card-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
               >
                 <div className="flex items-start justify-between gap-3">
                   <p className="text-xs font-medium uppercase tracking-widest text-accent">
