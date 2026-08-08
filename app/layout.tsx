@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Poppins } from "next/font/google";
 import "./globals.css";
+import { profile } from "@/data/profile";
 
 const poppins = Poppins({
   subsets: ["latin"],
@@ -38,6 +39,21 @@ export const metadata: Metadata = {
   },
 };
 
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: profile.name,
+  jobTitle: profile.role,
+  email: `mailto:${profile.email}`,
+  telephone: profile.phoneHref,
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: profile.location,
+  },
+  alumniOf: "Suranaree University of Technology",
+  sameAs: [profile.socials.github, profile.socials.linkedin],
+};
+
 export default function RootLayout({
   children,
 }: {
@@ -45,7 +61,13 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className={poppins.variable}>
-      <body>{children}</body>
+      <body>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+        />
+        {children}
+      </body>
     </html>
   );
 }
