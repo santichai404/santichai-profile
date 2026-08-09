@@ -14,7 +14,7 @@ const facts = [
 
 export function About() {
   return (
-    <Section id="about" title="About" subtitle="A bit about me">
+    <Section id="about" title="About" subtitle="A bit about me" variant="default">
       <div className="grid grid-cols-1 gap-12 lg:grid-cols-2">
         <Reveal>
           <p className="text-base leading-relaxed text-muted sm:text-lg">

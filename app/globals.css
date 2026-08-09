@@ -10,3 +10,25 @@
     @apply bg-background text-primary font-sans antialiased;
   }
 }
+
+@layer utilities {
+  .typing-cursor {
+    display: inline-block;
+    width: 3px;
+    height: 1em;
+    margin-left: 6px;
+    vertical-align: text-bottom;
+    background-color: #3b82f6;
+    animation: cursor-blink 1s step-end infinite;
+  }
+}
+
+@keyframes cursor-blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}

@@ -12,10 +12,10 @@ const methods = [
 
 export function Contact() {
   return (
-    <Section id="contact" title="Contact" subtitle="Let's work together">
+    <Section id="contact" title="Contact" subtitle="Let's work together" variant="dark" glow>
       <div className="mx-auto flex max-w-2xl flex-col items-center gap-10">
         <Reveal>
-          <p className="text-center text-base leading-relaxed text-muted sm:text-lg">
+          <p className="text-center text-base leading-relaxed text-slate-300 sm:text-lg">
             I&apos;m currently open to new opportunities. Whether you have a
             question or just want to say hi, I&apos;ll try my best to get back to
             you!
@@ -34,7 +34,7 @@ export function Contact() {
             <a
               href="/cv.pdf"
               download
-              className="inline-flex items-center gap-2 rounded-md border border-border bg-surface px-6 py-3 text-sm font-medium text-primary transition-colors hover:border-primary"
+              className="inline-flex items-center gap-2 rounded-md border border-white/20 bg-white/5 px-6 py-3 text-sm font-medium text-white backdrop-blur-sm transition-colors hover:border-white/40 hover:bg-white/10"
             >
               <Download className="h-4 w-4" />
               Download CV
@@ -47,14 +47,14 @@ export function Contact() {
             {methods.map((method) => {
               const Icon = method.icon;
               const card = (
-                <div className="flex flex-col items-center gap-2 rounded-lg border border-border bg-surface p-5 shadow-card">
-                  <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-accent/10">
+                <div className="flex flex-col items-center gap-2 rounded-lg border border-white/10 bg-white/5 p-5 backdrop-blur-sm">
+                  <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-accent/15">
                     <Icon className="h-5 w-5 text-accent" />
                   </span>
-                  <p className="text-xs uppercase tracking-wide text-muted">
+                  <p className="text-xs uppercase tracking-wide text-slate-400">
                     {method.label}
                   </p>
-                  <p className="text-center text-sm font-medium text-primary">
+                  <p className="text-center text-sm font-medium text-white">
                     {method.value}
                   </p>
                 </div>
@@ -84,7 +84,7 @@ export function Contact() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="GitHub"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-border bg-surface text-muted transition-colors hover:border-accent hover:text-accent"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-white/5 text-slate-300 transition-colors hover:border-accent hover:text-accent"
             >
               <GithubIcon className="h-5 w-5" />
             </a>
@@ -93,7 +93,7 @@ export function Contact() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="LinkedIn"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-border bg-surface text-muted transition-colors hover:border-accent hover:text-accent"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-white/5 text-slate-300 transition-colors hover:border-accent hover:text-accent"
             >
               <LinkedinIcon className="h-5 w-5" />
             </a>

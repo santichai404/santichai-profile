@@ -4,7 +4,7 @@ import { experiences } from "@/data/experiences";
 
 export function Experience() {
   return (
-    <Section id="experience" title="Experience" subtitle="Where I've worked">
+    <Section id="experience" title="Experience" subtitle="Where I've worked" variant="default">
       <div className="relative">
         <div className="absolute left-3 top-2 bottom-2 w-px bg-border sm:left-4" />
         <div className="space-y-12">

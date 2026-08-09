@@ -13,7 +13,7 @@ const iconMap: Record<SkillCategory["iconName"], LucideIcon> = {
 
 export function Skills() {
   return (
-    <Section id="skills" title="Skills" subtitle="Technologies I work with">
+    <Section id="skills" title="Skills" subtitle="Technologies I work with" variant="tinted">
       <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {skillCategories.map((category, idx) => {
           const Icon = iconMap[category.iconName];

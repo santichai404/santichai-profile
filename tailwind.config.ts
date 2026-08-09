@@ -10,6 +10,8 @@ const config: Config = {
       colors: {
         background: "#FAFAFA",
         surface: "#FFFFFF",
+        "surface-tinted": "#F1F5F9",
+        "surface-dark": "#0F172A",
         primary: "#0A0A0A",
         accent: {
           DEFAULT: "#3B82F6",
