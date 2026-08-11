@@ -83,9 +83,10 @@ Two extra tokens exist for this and must be used wherever the colour carries tex
   is only 3.2:1 and fails for body-size text).
 - `data-text` — dark `#5FD3C4`, light `#0D7268`.
 
-**Button rule.** The primary button is a `signal` fill with `ground`-coloured text. White on orange
-is 2.9:1 and fails; dark ink on orange is above 7:1 in both themes, and reads correctly as a lit
-lamp with a dark legend.
+**Button rule.** The primary button is a `signal` fill with `ground`-coloured text. White on the
+dark-theme orange is 2.9:1 and fails; the dark ink `#0B1014` measures 6.7:1 on `#FF6B35` and 5.0:1
+on `#E5501B`, passing AA in both themes and reading correctly as a lit lamp with a dark legend.
+`--on-signal` therefore holds `#0B1014` in both themes.
 
 Every text/background pair must reach WCAG AA (4.5:1 for body, 3:1 for text 18px+/bold) in both
 themes.
@@ -139,15 +140,20 @@ Motion is used to make the page feel instrumented, not animated. Four react-bits
 
 | Component | Placement | Added dependency |
 |---|---|---|
-| `Squares` | Hero background — slow-drifting hairline grid, canvas | none |
+| `Scanner` | Hero background — calm oscilloscope band sweep | `ogl` |
 | `SpotlightCard` | Project cards — light follows cursor | none |
 | `BlurText` | Hero name — one-time blur-in reveal | `motion` |
 | `CountUp` | Hero readout numbers | `motion` |
 
-`Squares` replaces the WebGL option considered earlier. `Aurora` and `Particles` are soft coloured
-fields that belong to a different visual world; a drifting hairline grid speaks the same language as
-the rest of the page and adds no dependency. If a richer background is wanted later, `Aurora`
-(`ogl`, ~30KB) is the swap-in.
+`Scanner` is the hero background rather than `Aurora` or `Particles`. Those are soft coloured fields
+that belong to a different visual world; `Scanner` renders interference bands sweeping across the
+frame like an oscilloscope, which is the same instrument language as the rest of the page. It takes
+`color1` / `color2` / `color3`, `opacity`, `scanline`, `grain`, and `vignette` props, so it is tuned
+to the palette rather than imposing its own: `color1` = `ground`, `color2` = `data`, `color3` =
+`signal` at low `brightness`, with `mouseInteraction` off so it never competes with the text.
+
+A `Squares` component was considered first but no longer exists in the react-bits registry. If a
+zero-dependency background is wanted later, `ShapeGrid` and `DotField` are the canvas alternatives.
 
 The existing `Reveal` scroll wrapper is kept, retargeted at `motion`.
 
@@ -164,8 +170,8 @@ uppercase mono at 11px. Right: theme toggle and a `Download CV` button. On scrol
 hairline bottom border and backdrop blur appear. Mobile: a full-screen panel with large Plex Sans
 links, each prefixed by its section index.
 
-**Hero.** Full viewport height less the nav. `Squares` grid background, masked with a radial fade so
-it does not compete with the text. Opens with a rule reading `PROFILE / BKK` on the left and a
+**Hero.** Full viewport height less the nav. `Scanner` background at low opacity, masked with a
+radial fade so it does not compete with the text. Opens with a rule reading `PROFILE / BKK` on the left and a
 `● AVAILABLE` lamp on the right. Then the name via `BlurText`, the role in mono `data` colour, and
 the tagline. Below that a three-cell readout strip separated by hairlines: `EXPERIENCE 5+ YRS`,
 `SHIPPED 09 PROJ` (count derived from `projects.length`, animated by `CountUp`), `BASE BKK GMT+7`.
@@ -214,9 +220,11 @@ and LinkedIn as square hairline buttons. The section no longer needs its own dar
 | `framer-motion@11` → `motion@12` | Same library, renamed. react-bits imports `motion`; keeping both ships two copies of the animation runtime. Imports move from `framer-motion` to `motion/react`. |
 | `+ next-themes` | Class-based theme switching with no flash of the wrong theme on first paint. |
 | `+ @radix-ui/react-dialog` | Arrives with `shadcn add dialog`. |
+| `+ ogl` | WebGL renderer used by `Scanner`. Roughly 30KB gzipped, loaded only by the hero. |
 | `clsx`, `tailwind-merge` | Kept — shadcn's `cn` helper uses them. |
 
-No WebGL or GSAP dependency is added.
+No GSAP dependency is added; the three-and-a-half-megabyte `three.js` react-bits variants
+(`Beams`, `Silk`, `GridScan`) are deliberately not used.
 
 ### 5.2 Order of operations
 
@@ -255,11 +263,13 @@ run **before** the design tokens are written, not after.
 2. Every text/background pair reaches WCAG AA in both themes, with the orange-on-light and
    teal-on-light cases checked explicitly against the `-text` token values.
 3. The theme toggle persists across reloads and produces no flash of the wrong theme on first paint.
-4. Under `prefers-reduced-motion: reduce`: the grid is static, `CountUp` shows its final value,
-   `BlurText` shows plain text, `Reveal` does not transform.
+4. Under `prefers-reduced-motion: reduce`: `Scanner` is not mounted at all and a static gradient
+   stands in, `CountUp` shows its final value, `BlurText` shows plain text, `Reveal` does not
+   transform.
 5. Every interactive element is reachable by keyboard and shows a visible `signal` focus ring. The
    dialog traps focus, closes on `Escape`, and restores focus to the card that opened it.
-6. The hero canvas stops drawing when scrolled out of view.
+6. The hero WebGL canvas stops drawing when scrolled out of view, and is loaded via `next/dynamic`
+   with `ssr: false` so `ogl` stays out of the server bundle and the initial payload.
 7. No horizontal scrolling at 320px width; layout holds at 320 / 768 / 1440.
 8. All counts in section rules are derived from the data arrays.
 9. `data/*.ts` is byte-identical to its state before this work.
