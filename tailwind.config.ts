@@ -1,34 +1,51 @@
 import type { Config } from "tailwindcss";
 
+/** Reads a CSS custom property while keeping Tailwind's opacity modifiers working. */
+const token = (name: string) => `rgb(var(--${name}) / <alpha-value>)`;
+
 const config: Config = {
-  content: [
-    "./app/**/*.{js,ts,jsx,tsx,mdx}",
-    "./components/**/*.{js,ts,jsx,tsx,mdx}",
-  ],
+  darkMode: "class",
+  content: ["./app/**/*.{ts,tsx}", "./components/**/*.{ts,tsx}"],
   theme: {
     extend: {
       colors: {
-        background: "#FAFAFA",
-        surface: "#FFFFFF",
-        "surface-tinted": "#F1F5F9",
-        "surface-dark": "#0F172A",
-        primary: "#0A0A0A",
-        accent: {
-          DEFAULT: "#3B82F6",
-          hover: "#2563EB",
-        },
-        muted: "#6B7280",
-        border: "#E5E7EB",
+        ground: token("ground"),
+        panel: token("panel"),
+        "panel-2": token("panel-2"),
+        line: token("line"),
+        "line-strong": token("line-strong"),
+        ink: token("ink"),
+        muted: token("muted"),
+        signal: token("signal"),
+        "signal-ink": token("signal-ink"),
+        data: token("data"),
+        "data-ink": token("data-ink"),
+        "on-signal": token("on-signal"),
       },
       fontFamily: {
-        sans: ["var(--font-poppins)", "system-ui", "sans-serif"],
+        sans: ["var(--font-plex-sans)", "system-ui", "sans-serif"],
+        mono: ["var(--font-plex-mono)", "ui-monospace", "monospace"],
       },
       maxWidth: {
-        container: "1200px",
+        container: "1120px",
       },
-      boxShadow: {
-        card: "0 1px 3px rgba(0,0,0,0.08)",
-        "card-hover": "0 4px 12px rgba(0,0,0,0.10)",
+      keyframes: {
+        "fade-in": { from: { opacity: "0" }, to: { opacity: "1" } },
+        "fade-out": { from: { opacity: "1" }, to: { opacity: "0" } },
+        "panel-in": {
+          from: { opacity: "0", transform: "translateY(8px) scale(0.98)" },
+          to: { opacity: "1", transform: "translateY(0) scale(1)" },
+        },
+        "panel-out": {
+          from: { opacity: "1", transform: "translateY(0) scale(1)" },
+          to: { opacity: "0", transform: "translateY(8px) scale(0.98)" },
+        },
+      },
+      animation: {
+        "fade-in": "fade-in 0.2s ease-out",
+        "fade-out": "fade-out 0.15s ease-in",
+        "panel-in": "panel-in 0.2s ease-out",
+        "panel-out": "panel-out 0.15s ease-in",
       },
     },
   },

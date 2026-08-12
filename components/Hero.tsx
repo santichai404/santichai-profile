@@ -1,95 +1,159 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import dynamic from "next/dynamic";
 import Image from "next/image";
 import { Download, Mail } from "lucide-react";
+import { useReducedMotion } from "motion/react";
 import { Container } from "./ui/Container";
+import { Rule } from "./ui/Rule";
+import BlurText from "./reactbits/BlurText/BlurText";
+import CountUp from "./reactbits/CountUp/CountUp";
 import { profile } from "@/data/profile";
+import { projects } from "@/data/projects";
+
+// ogl is ~30KB and only ever runs in the browser; keep it out of the server
+// bundle and off the critical path.
+const Scanner = dynamic(() => import("./reactbits/Scanner/Scanner"), {
+  ssr: false,
+});
 
 export function Hero() {
-  const [displayText, setDisplayText] = useState("");
-
-  useEffect(() => {
-    const fullText = profile.name;
-    let index = 0;
-    let interval: ReturnType<typeof setInterval> | undefined;
-
-    const timeout = setTimeout(() => {
-      interval = setInterval(() => {
-        index++;
-        setDisplayText(fullText.slice(0, index));
-        if (index >= fullText.length && interval) {
-          clearInterval(interval);
-        }
-      }, 100);
-    }, 500);
-
-    return () => {
-      clearTimeout(timeout);
-      if (interval) clearInterval(interval);
-    };
-  }, []);
+  const reduceMotion = useReducedMotion();
+  const shipped = projects.length;
 
   return (
     <section
       id="home"
-      className="relative flex min-h-screen items-center overflow-hidden pt-16"
+      className="relative flex min-h-svh items-center overflow-hidden pt-16"
     >
-      {/* Decorative accent glows */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-20 -right-20 h-96 w-96 rounded-full bg-accent/10 blur-3xl"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute top-1/3 -left-32 h-80 w-80 rounded-full bg-accent/5 blur-3xl"
-      />
+      {reduceMotion ? (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(120%_80%_at_70%_0%,rgb(var(--data)/0.10),transparent_60%)]"
+        />
+      ) : (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 opacity-60 [mask-image:radial-gradient(120%_85%_at_65%_25%,black,transparent_72%)]"
+        >
+          <Scanner
+            color1="#0B1014"
+            color2="#5FD3C4"
+            color3="#FF6B35"
+            opacity={0.55}
+            brightness={0.7}
+            sweepSpeed={0.25}
+            scanDirection="horizontal"
+            scanline
+            grain
+            grainIntensity={0.04}
+            vignette={0.4}
+            mouseInteraction={false}
+          />
+        </div>
+      )}
 
-      <Container className="relative grid grid-cols-1 items-center gap-12 py-16 md:grid-cols-2 md:gap-16">
+      <Container className="relative grid grid-cols-1 items-center gap-12 py-20 md:grid-cols-[1.35fr_1fr] md:gap-16">
         <div className="order-2 md:order-1">
-          <p className="text-base text-muted mb-3">Hi, I&apos;m 👋</p>
-          <h1
-            className="text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl"
-            aria-label={profile.name}
-          >
-            <span aria-hidden="true">{displayText}</span>
-            <span className="typing-cursor" aria-hidden="true" />
+          <Rule label="Profile / BKK" count="● Available" />
+
+          <h1 className="mt-8 text-[clamp(40px,9vw,76px)] font-semibold leading-[1.02] tracking-[-0.03em] text-ink">
+            {reduceMotion ? (
+              profile.name
+            ) : (
+              <BlurText
+                text={profile.name}
+                animateBy="words"
+                direction="top"
+                delay={120}
+                stepDuration={0.4}
+              />
+            )}
           </h1>
-          <p className="mt-4 text-xl text-accent font-medium sm:text-2xl">
-            {profile.role}
-          </p>
-          <p className="mt-6 max-w-xl text-base text-muted sm:text-lg leading-relaxed">
+
+          <p className="label mt-5 text-data-ink">{profile.role}</p>
+
+          <p className="mt-6 max-w-[52ch] text-base leading-relaxed text-muted sm:text-lg">
             {profile.tagline}
           </p>
-          <div className="mt-8 flex flex-wrap gap-4">
+
+          <dl className="mt-10 grid grid-cols-3 gap-px border border-line bg-line">
+            <div className="bg-ground px-4 py-3.5">
+              <dt className="label text-muted">Experience</dt>
+              <dd className="nums mt-1.5 font-mono text-lg font-medium text-ink sm:text-xl">
+                {profile.experience.replace(" years", "")}{" "}
+                <span className="label text-muted">Yrs</span>
+              </dd>
+            </div>
+            <div className="bg-ground px-4 py-3.5">
+              <dt className="label text-muted">Shipped</dt>
+              <dd
+                className="nums mt-1.5 font-mono text-lg font-medium text-ink sm:text-xl"
+                aria-label={`${shipped} projects`}
+              >
+                <span aria-hidden="true">
+                  {shipped < 10 ? "0" : ""}
+                  {reduceMotion ? shipped : <CountUp to={shipped} duration={1.4} />}
+                </span>{" "}
+                <span className="label text-muted">Proj</span>
+              </dd>
+            </div>
+            <div className="bg-ground px-4 py-3.5">
+              <dt className="label text-muted">Base</dt>
+              <dd className="nums mt-1.5 font-mono text-lg font-medium text-ink sm:text-xl">
+                BKK <span className="label text-muted">+7</span>
+              </dd>
+            </div>
+          </dl>
+
+          <div className="mt-8 flex flex-wrap gap-3">
             <a
               href="/cv.pdf"
               download
-              className="inline-flex items-center gap-2 rounded-md bg-accent px-6 py-3 text-sm font-medium text-white hover:bg-accent-hover transition-colors"
+              className="focus-ring inline-flex items-center gap-2 bg-signal px-5 py-3 font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-on-signal transition-opacity hover:opacity-90"
             >
               <Download className="h-4 w-4" />
               Download CV
             </a>
             <a
               href="#contact"
-              className="inline-flex items-center gap-2 rounded-md border border-border bg-surface px-6 py-3 text-sm font-medium text-primary hover:border-primary transition-colors"
+              className="focus-ring inline-flex items-center gap-2 border border-line px-5 py-3 font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-ink transition-colors hover:border-line-strong hover:bg-panel"
             >
               <Mail className="h-4 w-4" />
-              Get in Touch
+              Get in touch
             </a>
           </div>
         </div>
 
-        <div className="order-1 md:order-2 flex justify-center">
-          <div className="relative h-56 w-56 sm:h-72 sm:w-72 md:h-80 md:w-80">
-            <div className="absolute inset-0 rounded-full ring-4 ring-border" />
-            <Image
-              src="/profile.jpg"
-              alt={`${profile.name} — ${profile.role}`}
-              fill
-              className="rounded-full object-cover"
-              priority
+        <div className="order-1 flex justify-center md:order-2">
+          <div className="group relative w-56 sm:w-72 md:w-full md:max-w-xs">
+            {/* Crop marks — the instrument-panel replacement for a ring. */}
+            <span
+              aria-hidden="true"
+              className="absolute -left-2 -top-2 h-5 w-5 border-l border-t border-line-strong"
             />
+            <span
+              aria-hidden="true"
+              className="absolute -right-2 -top-2 h-5 w-5 border-r border-t border-line-strong"
+            />
+            <span
+              aria-hidden="true"
+              className="absolute -bottom-2 -left-2 h-5 w-5 border-b border-l border-line-strong"
+            />
+            <span
+              aria-hidden="true"
+              className="absolute -bottom-2 -right-2 h-5 w-5 border-b border-r border-line-strong"
+            />
+            <div className="relative aspect-[4/5] overflow-hidden border border-line bg-panel">
+              <Image
+                src="/profile.jpg"
+                alt={`${profile.name} — ${profile.role}`}
+                fill
+                sizes="(min-width: 768px) 320px, 288px"
+                className="object-cover saturate-[0.25] transition-[filter] duration-500 group-hover:saturate-100 group-focus-within:saturate-100 motion-reduce:transition-none"
+                priority
+              />
+            </div>
           </div>
         </div>
       </Container>

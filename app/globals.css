@@ -3,32 +3,70 @@
 @tailwind utilities;
 
 @layer base {
+  /* Instrument palette.
+     Channel triplets, not hex, so Tailwind's <alpha-value> works.
+     Dark is the default; .light overrides it. */
+  :root {
+    --ground: 11 16 20; /* #0B1014 */
+    --panel: 18 26 32; /* #121A20 */
+    --panel-2: 24 35 43; /* #18232B */
+    --line: 30 42 51; /* #1E2A33 */
+    --line-strong: 43 58 69; /* #2B3A45 */
+    --ink: 220 229 234; /* #DCE5EA */
+    --muted: 120 137 148; /* #788994 */
+    --signal: 255 107 53; /* #FF6B35 */
+    --signal-ink: 255 107 53; /* #FF6B35 */
+    --data: 95 211 196; /* #5FD3C4 */
+    --data-ink: 95 211 196; /* #5FD3C4 */
+    --on-signal: 11 16 20; /* #0B1014 */
+  }
+
+  .light {
+    --ground: 244 246 247; /* #F4F6F7 */
+    --panel: 255 255 255; /* #FFFFFF */
+    --panel-2: 237 241 243; /* #EDF1F3 */
+    --line: 220 227 230; /* #DCE3E6 */
+    --line-strong: 195 206 212; /* #C3CED4 */
+    --ink: 11 16 20; /* #0B1014 */
+    --muted: 90 107 117; /* #5A6B75 */
+    --signal: 229 80 27; /* #E5501B */
+    --signal-ink: 194 65 12; /* #C2410C */
+    --data: 13 114 104; /* #0D7268 */
+    --data-ink: 13 114 104; /* #0D7268 */
+    --on-signal: 11 16 20; /* #0B1014 */
+  }
+
   html {
     scroll-behavior: smooth;
   }
+
   body {
-    @apply bg-background text-primary font-sans antialiased;
+    @apply bg-ground font-sans text-ink antialiased;
+  }
+
+  ::selection {
+    background: rgb(var(--signal) / 0.25);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
   }
 }
 
 @layer utilities {
-  .typing-cursor {
-    display: inline-block;
-    width: 3px;
-    height: 1em;
-    margin-left: 6px;
-    vertical-align: text-bottom;
-    background-color: #3b82f6;
-    animation: cursor-blink 1s step-end infinite;
+  /* Mono label. Sets no colour — callers pick text-muted or text-signal-ink,
+     otherwise the two colour utilities collide unpredictably. */
+  .label {
+    @apply font-mono text-[10px] font-medium uppercase tracking-[0.16em];
   }
-}
 
-@keyframes cursor-blink {
-  0%,
-  100% {
-    opacity: 1;
+  .nums {
+    font-variant-numeric: tabular-nums;
   }
-  50% {
-    opacity: 0;
+
+  .focus-ring {
+    @apply outline-none focus-visible:ring-2 focus-visible:ring-signal focus-visible:ring-offset-2 focus-visible:ring-offset-ground;
   }
 }
