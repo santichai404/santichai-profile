@@ -2,6 +2,8 @@
 
 import React, { useRef, useState } from 'react';
 
+import { cn } from '@/lib/utils';
+
 interface Position {
   x: number;
   y: number;
@@ -47,6 +49,10 @@ const SpotlightCard: React.FC<SpotlightCardProps> = ({
     setOpacity(0);
   };
 
+  // className goes through cn (tailwind-merge) rather than raw concatenation:
+  // Tailwind resolves conflicts by CSS source order, not class-attribute
+  // order, so without it the defaults below would beat a caller's
+  // rounded-none / bg-ground / p-0.
   return (
     <div
       ref={divRef}
@@ -55,7 +61,10 @@ const SpotlightCard: React.FC<SpotlightCardProps> = ({
       onBlur={handleBlur}
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
-      className={`relative rounded-3xl border border-neutral-800 bg-neutral-900 overflow-hidden p-8 ${className}`}
+      className={cn(
+        'relative overflow-hidden rounded-3xl border border-neutral-800 bg-neutral-900 p-8',
+        className
+      )}
     >
       <div
         className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 ease-in-out"
