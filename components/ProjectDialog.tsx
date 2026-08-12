@@ -13,13 +13,26 @@ import type { Project } from "@/data/projects";
 export function ProjectDialog({
   project,
   onOpenChange,
+  onCloseAutoFocus,
 }: {
   project: Project | null;
   onOpenChange: (open: boolean) => void;
+  /**
+   * Where focus should land once the dialog closes. Radix restores focus to
+   * its DialogTrigger, and this dialog is opened from controlled state rather
+   * than a trigger, so without this focus falls to document.body.
+   */
+  onCloseAutoFocus?: () => void;
 }) {
   return (
     <Dialog open={project !== null} onOpenChange={onOpenChange}>
-      <DialogContent>
+      <DialogContent
+        onCloseAutoFocus={(event) => {
+          if (!onCloseAutoFocus) return;
+          event.preventDefault();
+          onCloseAutoFocus();
+        }}
+      >
         {project ? (
           <>
             <DialogHeader className="space-y-0 text-left">

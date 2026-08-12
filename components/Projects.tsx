@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { Section } from "./ui/Section";
 import { Reveal } from "./ui/Reveal";
@@ -11,6 +11,8 @@ import { projects, type Project } from "@/data/projects";
 
 export function Projects() {
   const [selected, setSelected] = useState<Project | null>(null);
+  // The card that opened the dialog, so focus can return to it on close.
+  const triggerRef = useRef<HTMLButtonElement | null>(null);
 
   return (
     <Section
@@ -33,7 +35,10 @@ export function Projects() {
               >
                 <button
                   type="button"
-                  onClick={() => setSelected(project)}
+                  onClick={(event) => {
+                    triggerRef.current = event.currentTarget;
+                    setSelected(project);
+                  }}
                   className="focus-ring relative flex h-full w-full flex-col p-5 text-left"
                 >
                   <span
@@ -76,6 +81,7 @@ export function Projects() {
         onOpenChange={(open) => {
           if (!open) setSelected(null);
         }}
+        onCloseAutoFocus={() => triggerRef.current?.focus()}
       />
     </Section>
   );
