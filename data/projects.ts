@@ -36,6 +36,15 @@ export const projects: Project[] = [
     techStack: ["Next.js", "Node.js", "MySQL"],
   },
   {
+    name: "GLAI KepKiao",
+    category: "Agriculture",
+    company: "iBusiness Corporation (Trade Policy and Strategy Office)",
+    description: "Platform for managing the price stability of Thai farm products.",
+    details:
+      "A platform for the Trade Policy and Strategy Office (TPSO), Ministry of Commerce. It brings together data on planting areas, production, markets, and prices, with AI-based forecasts, so agencies can prepare before harvest. It starts with in-season rice.",
+    techStack: [],
+  },
+  {
     name: "Line OA (Lineliff)",
     category: "Business",
     company: "Me Group Enterprise",

@@ -29,6 +29,15 @@ export const projectsTh: Project[] = [
     techStack: ["Next.js", "Node.js", "MySQL"],
   },
   {
+    name: "GLAI KepKiao (ใกล้เก็บเกี่ยว)",
+    category: "เกษตร",
+    company: "iBusiness Corporation (สำนักงานนโยบายและยุทธศาสตร์การค้า)",
+    description: "ระบบบริหารเสถียรภาพราคาสินค้าเกษตร",
+    details:
+      "ระบบของสำนักงานนโยบายและยุทธศาสตร์การค้า (สนค.) กระทรวงพาณิชย์ เชื่อมโยงข้อมูลพื้นที่เพาะปลูก ผลผลิต ตลาด และราคา พร้อมการคาดการณ์ด้วย AI เพื่อให้หน่วยงานเตรียมการได้ก่อนถึงช่วงเก็บเกี่ยว เริ่มนำร่องที่ข้าวนาปี",
+    techStack: [],
+  },
+  {
     name: "Line OA (Lineliff)",
     category: "ธุรกิจ",
     company: "Me Group Enterprise",

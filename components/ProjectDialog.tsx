@@ -65,14 +65,16 @@ export function ProjectDialog({
                   {project.company}
                 </Dialog.Description>
                 <p className="mt-6 leading-relaxed text-muted">{project.details}</p>
-                <ul className="mt-7 flex flex-wrap gap-x-6 gap-y-3 border-t border-line pt-6 text-sm">
-                  {project.techStack.map((tech) => (
-                    <li key={tech} className="flex items-center gap-2">
-                      <TechIcon name={tech} className="h-5 w-5" />
-                      {tech}
-                    </li>
-                  ))}
-                </ul>
+                {project.techStack.length > 0 ? (
+                  <ul className="mt-7 flex flex-wrap gap-x-6 gap-y-3 border-t border-line pt-6 text-sm">
+                    {project.techStack.map((tech) => (
+                      <li key={tech} className="flex items-center gap-2">
+                        <TechIcon name={tech} className="h-5 w-5" />
+                        {tech}
+                      </li>
+                    ))}
+                  </ul>
+                ) : null}
                 <Dialog.Close
                   aria-label={closeLabel}
                   className="icon-btn absolute right-4 top-4 sm:right-6 sm:top-6"
