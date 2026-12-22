@@ -1,5 +1,6 @@
-import { Download, Mail } from "lucide-react";
+import { Mail } from "lucide-react";
 import { Container } from "./ui/Container";
+import { CvDownload } from "./CvDownload";
 import { DuneScene } from "./motion/DuneScene";
 import { Reveal } from "./motion/Reveal";
 import { TiltCard } from "./motion/TiltCard";
@@ -53,15 +54,16 @@ export function Contact() {
                 </div>
               ))}
             </dl>
-            <div className="relative flex flex-wrap gap-3 md:max-w-[11rem]">
-              <a href={`mailto:${profile.email}`} className="btn btn-primary md:w-full">
+            <div className="relative flex flex-wrap gap-3 md:max-w-[12rem]">
+              <a href={`mailto:${profile.email}`} className="btn btn-primary w-full sm:w-auto md:w-full">
                 <Mail className="h-4 w-4" />
                 Email me
               </a>
-              <a href="/cv.pdf" download className="btn btn-ghost md:w-full">
-                <Download className="h-4 w-4" />
-                Download CV
-              </a>
+              <CvDownload
+                placement="top"
+                className="w-full sm:w-auto md:w-full"
+                buttonClassName="btn-ghost w-full"
+              />
               {socials.map(({ label, href, Icon }) => (
                 <a
                   key={label}

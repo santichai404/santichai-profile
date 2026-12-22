@@ -1,4 +1,5 @@
-// Builds public/cv.pdf from the same data as the site, so the two cannot drift.
+// Builds both CVs from the same data as the site, so they cannot drift:
+// public/cv.pdf (the site's design) and public/cv-print.pdf (black on white).
 //
 //   node scripts/build-cv.mjs
 //
@@ -63,7 +64,22 @@ const contacts = [
   ["LinkedIn", bare(profile.socials.linkedin), profile.socials.linkedin],
 ];
 
-const html = `<!doctype html><html lang="en"><head><meta charset="utf-8">
+// Overrides for the black-and-white CV: no artwork, no fills, no colour.
+const printCss = `
+.page { background: #fff; color: #000 }
+.bg { display: none }
+.photo { top: 42px; height: 272px }
+.glass { background: none; border-color: #8a8a8a }
+.contact dt, .muted, .stack h3, .job ul { color: #3d3d3d }
+.stack svg { filter: brightness(0) }
+.jobs::before { background: #b5b5b5 }
+.job::before { background: #000; box-shadow: 0 0 0 4px #fff }
+.job .pos { color: #000; font-weight: 600 }
+main { right: 30px }
+.work { background: none; border: 1px solid #8a8a8a; border-radius: 16px; padding-inline: 20px }
+`;
+
+const render = (extraCss) => `<!doctype html><html lang="en"><head><meta charset="utf-8">
 <title>${esc(profile.name)} – ${esc(profile.role)} – CV</title><style>
 ${fonts}
 @page { size: A4; margin: 0 }
@@ -106,7 +122,7 @@ h2 { font-size: 15px; line-height: 1.2 }
 .job ul { margin-top: 5px; color: #b8b6b6; list-style: disc; padding-left: 14px }
 .job li { margin-top: 2px }
 .job .proj { margin-top: 5px }
-</style></head><body><div class="page">
+${extraCss}</style></head><body><div class="page">
 <img class="bg" src="${asset("public/dunes/sky.webp", "image/webp")}" alt="">
 <img class="photo" src="${asset("public/profile.jpg", "image/jpeg")}" alt="">
 <header>
@@ -136,24 +152,31 @@ h2 { font-size: 15px; line-height: 1.2 }
 
 const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: 794, height: 1123 } });
-await page.setContent(html, { waitUntil: "load" });
-await page.evaluate(() => document.fonts.ready);
+try {
+  for (const [file, css] of [
+    ["cv.pdf", ""],
+    ["cv-print.pdf", printCss],
+  ]) {
+    await page.setContent(render(css), { waitUntil: "load" });
+    await page.evaluate(() => document.fonts.ready);
 
-// One page only: refuse to write a CV whose text has been pushed off it.
-const spill = await page.evaluate(() =>
-  [...document.querySelectorAll(".contact, .left, .work, .jobs, .sky")]
-    .filter((e) => e.scrollHeight > e.clientHeight + 1 || e.scrollWidth > e.clientWidth + 1)
-    .map((e) => e.className)
-);
-if (spill.length) {
+    // One page only: refuse to write a CV whose text has been pushed off it.
+    const spill = await page.evaluate(() =>
+      [...document.querySelectorAll(".contact, .left, .work, .jobs, .sky")]
+        .filter((e) => e.scrollHeight > e.clientHeight + 1 || e.scrollWidth > e.clientWidth + 1)
+        .map((e) => e.className)
+    );
+    if (spill.length) {
+      throw new Error(`${file}: content does not fit on the page (${spill.join(", ")})`);
+    }
+    await page.pdf({
+      path: fileURLToPath(new URL(`public/${file}`, root)),
+      preferCSSPageSize: true,
+      printBackground: true,
+      tagged: true,
+    });
+    console.log(`Wrote public/${file}`);
+  }
+} finally {
   await browser.close();
-  throw new Error(`Content does not fit on the page (${spill.join(", ")})`);
 }
-await page.pdf({
-  path: fileURLToPath(new URL("public/cv.pdf", root)),
-  preferCSSPageSize: true,
-  printBackground: true,
-  tagged: true,
-});
-await browser.close();
-console.log("Wrote public/cv.pdf");

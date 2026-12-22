@@ -1,9 +1,10 @@
 "use client";
 
 import Image from "next/image";
-import { Download, Mail } from "lucide-react";
+import { Mail } from "lucide-react";
 import { motion, useScroll, useTransform } from "motion/react";
 import { Container } from "./ui/Container";
+import { CvDownload } from "./CvDownload";
 import { DuneScene } from "./motion/DuneScene";
 import { TiltCard } from "./motion/TiltCard";
 import { profile } from "@/data/profile";
@@ -116,10 +117,7 @@ export function Hero() {
           </TiltCard>
 
           <div className="mt-6 flex flex-wrap gap-3">
-            <a href="/cv.pdf" download className="btn btn-primary">
-              <Download className="h-4 w-4" />
-              Download CV
-            </a>
+            <CvDownload buttonClassName="btn-primary" />
             <a href="#contact" className="btn btn-ghost">
               <Mail className="h-4 w-4" />
               Get in touch
