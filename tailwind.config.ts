@@ -4,48 +4,46 @@ import type { Config } from "tailwindcss";
 const token = (name: string) => `rgb(var(--${name}) / <alpha-value>)`;
 
 const config: Config = {
-  darkMode: "class",
   content: ["./app/**/*.{ts,tsx}", "./components/**/*.{ts,tsx}"],
   theme: {
     extend: {
       colors: {
         ground: token("ground"),
         panel: token("panel"),
-        "panel-2": token("panel-2"),
+        glass: token("glass"),
         line: token("line"),
-        "line-strong": token("line-strong"),
+        rim: token("rim"),
         ink: token("ink"),
         muted: token("muted"),
         signal: token("signal"),
-        "signal-ink": token("signal-ink"),
-        data: token("data"),
-        "data-ink": token("data-ink"),
         "on-signal": token("on-signal"),
+        "on-sky": token("on-sky"),
       },
       fontFamily: {
-        sans: ["var(--font-plex-sans)", "system-ui", "sans-serif"],
-        mono: ["var(--font-plex-mono)", "ui-monospace", "monospace"],
+        sans: ["var(--font-inter)", "system-ui", "sans-serif"],
       },
       maxWidth: {
-        container: "1120px",
+        container: "1200px",
       },
       keyframes: {
-        "fade-in": { from: { opacity: "0" }, to: { opacity: "1" } },
-        "fade-out": { from: { opacity: "1" }, to: { opacity: "0" } },
-        "panel-in": {
-          from: { opacity: "0", transform: "translateY(8px) scale(0.98)" },
-          to: { opacity: "1", transform: "translateY(0) scale(1)" },
+        // Hero entrances are CSS, not JS, so they play before hydration.
+        "word-up": {
+          from: { transform: "translateY(110%) rotate(6deg)" },
+          to: { transform: "none" },
         },
-        "panel-out": {
-          from: { opacity: "1", transform: "translateY(0) scale(1)" },
-          to: { opacity: "0", transform: "translateY(8px) scale(0.98)" },
+        rise: {
+          from: { opacity: "0", transform: "translateY(28px)" },
+          to: { opacity: "1", transform: "none" },
+        },
+        drop: {
+          from: { opacity: "0", transform: "translateY(-60px)" },
+          to: { opacity: "1", transform: "none" },
         },
       },
       animation: {
-        "fade-in": "fade-in 0.2s ease-out",
-        "fade-out": "fade-out 0.15s ease-in",
-        "panel-in": "panel-in 0.2s ease-out",
-        "panel-out": "panel-out 0.15s ease-in",
+        "word-up": "word-up 0.9s cubic-bezier(0.16, 1, 0.3, 1) both",
+        rise: "rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) both",
+        drop: "drop 1.1s cubic-bezier(0.16, 1, 0.3, 1) both",
       },
     },
   },
