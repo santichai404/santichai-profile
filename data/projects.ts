@@ -81,10 +81,10 @@ export const projects: Project[] = [
     techStack: ["Vue.js", "JavaScript", "Node.js"],
   },
   {
-    name: "Company Website",
+    name: "Company Website (SVOA)",
     category: "Corporate",
-    company: "iBusiness Corporation",
-    description: "Corporate website for iBusiness Corporation.",
+    company: "iBusiness Corporation (SVOA)",
+    description: "Corporate website for SVOA.",
     details:
       "Maintained and enhanced the corporate website. Implemented responsive layouts and updated content to reflect company services and branding.",
     techStack: ["Next.js", "React.js", "Tailwind CSS"],

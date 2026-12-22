@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { localePaths, type Locale } from "@/data/content";
+import { content, localePaths, type Locale } from "@/data/content";
 import { profile } from "@/data/profile";
 
 const descriptions: Record<Locale, string> = {
@@ -8,7 +8,10 @@ const descriptions: Record<Locale, string> = {
 };
 
 export function siteMetadata(locale: Locale): Metadata {
-  const title = `${profile.name} — ${profile.role}`;
+  // Thai readers may search for either spelling, so the Thai title has both.
+  const name =
+    locale === "th" ? `${content.th.profile.name} (${profile.name})` : profile.name;
+  const title = `${name} — ${profile.role}`;
   const description = descriptions[locale];
   return {
     metadataBase: new URL("https://santichai-profile.vercel.app"),
@@ -16,6 +19,7 @@ export function siteMetadata(locale: Locale): Metadata {
     description,
     keywords: [
       profile.name,
+      content.th.profile.name,
       "Full Stack Developer",
       "Frontend Developer",
       "React",
