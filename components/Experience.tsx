@@ -4,9 +4,10 @@ import { useRef } from "react";
 import { motion, useScroll, useSpring } from "motion/react";
 import { Reveal } from "./motion/Reveal";
 import { Chip } from "./ui/Chip";
-import { experiences } from "@/data/experiences";
+import type { Content } from "@/data/content";
 
-export function Experience() {
+export function Experience({ content }: { content: Content }) {
+  const { experiences, ui } = content;
   const ref = useRef<HTMLOListElement>(null);
   const { scrollYProgress } = useScroll({
     target: ref,
@@ -21,7 +22,7 @@ export function Experience() {
         aria-hidden="true"
         className="absolute inset-y-0 left-0 -z-10 w-full rounded-[20px] bg-panel lg:w-screen"
       />
-      <h2 className="text-3xl font-bold tracking-[-0.02em]">Work</h2>
+      <h2 className="text-3xl font-bold tracking-[-0.02em]">{ui.work}</h2>
 
       <ol ref={ref} className="relative mt-10 space-y-14 pl-8 sm:pl-10">
         <div aria-hidden="true" className="absolute bottom-0 left-[5px] top-2 w-0.5 bg-line">

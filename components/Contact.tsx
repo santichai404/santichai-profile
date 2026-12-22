@@ -1,34 +1,34 @@
-import { Download, Mail } from "lucide-react";
+import { Mail } from "lucide-react";
 import { Container } from "./ui/Container";
+import { CvDownload } from "./CvDownload";
 import { DuneScene } from "./motion/DuneScene";
 import { Reveal } from "./motion/Reveal";
 import { TiltCard } from "./motion/TiltCard";
 import { GithubIcon, LinkedinIcon } from "./icons/BrandIcons";
-import { profile } from "@/data/profile";
+import type { Content } from "@/data/content";
 
-const methods = [
-  { label: "Email", value: profile.email, href: `mailto:${profile.email}` },
-  { label: "Phone", value: profile.phone, href: profile.phoneHref },
-  { label: "Location", value: profile.location },
-];
+export function Contact({ content }: { content: Content }) {
+  const { profile, ui } = content;
+  const methods = [
+    { label: ui.email, value: profile.email, href: `mailto:${profile.email}` },
+    { label: ui.phone, value: profile.phone, href: profile.phoneHref },
+    { label: ui.location, value: profile.location },
+  ];
+  const socials = [
+    { label: "GitHub", href: profile.socials.github, Icon: GithubIcon },
+    { label: "LinkedIn", href: profile.socials.linkedin, Icon: LinkedinIcon },
+  ];
 
-const socials = [
-  { label: "GitHub", href: profile.socials.github, Icon: GithubIcon },
-  { label: "LinkedIn", href: profile.socials.linkedin, Icon: LinkedinIcon },
-];
-
-export function Contact() {
   return (
     <DuneScene id="contact" mode="enter" className="min-h-svh pb-24">
       <Container>
         <div className="flex min-h-[var(--ridge)] flex-col justify-end pb-12 pt-44 text-on-sky">
           <Reveal>
             <h2 className="max-w-[13ch] text-balance text-[clamp(2.1rem,8vw,6rem)] font-bold leading-[1.02] tracking-[-0.04em]">
-              Open to new opportunities.
+              {ui.contactHeading}
             </h2>
             <p className="mt-5 max-w-[50ch] text-base font-medium leading-relaxed md:text-lg">
-              Whether you have a question about a role, a project, or just want
-              to say hi, I&apos;ll get back to you.
+              {ui.contactText}
             </p>
           </Reveal>
         </div>
@@ -53,15 +53,17 @@ export function Contact() {
                 </div>
               ))}
             </dl>
-            <div className="relative flex flex-wrap gap-3 md:max-w-[11rem]">
-              <a href={`mailto:${profile.email}`} className="btn btn-primary md:w-full">
+            <div className="relative flex flex-wrap gap-3 md:max-w-[12rem]">
+              <a href={`mailto:${profile.email}`} className="btn btn-primary w-full sm:w-auto md:w-full">
                 <Mail className="h-4 w-4" />
-                Email me
+                {ui.emailMe}
               </a>
-              <a href="/cv.pdf" download className="btn btn-ghost md:w-full">
-                <Download className="h-4 w-4" />
-                Download CV
-              </a>
+              <CvDownload
+                ui={ui}
+                placement="top"
+                className="w-full sm:w-auto md:w-full"
+                buttonClassName="btn-ghost w-full"
+              />
               {socials.map(({ label, href, Icon }) => (
                 <a
                   key={label}

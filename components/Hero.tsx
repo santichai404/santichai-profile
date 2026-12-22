@@ -1,26 +1,26 @@
 "use client";
 
 import Image from "next/image";
-import { Download, Mail } from "lucide-react";
+import { Mail } from "lucide-react";
 import { motion, useScroll, useTransform } from "motion/react";
 import { Container } from "./ui/Container";
+import { CvDownload } from "./CvDownload";
 import { DuneScene } from "./motion/DuneScene";
 import { TiltCard } from "./motion/TiltCard";
-import { profile } from "@/data/profile";
-import { projects } from "@/data/projects";
+import type { Content } from "@/data/content";
 
-const contacts = [
-  { label: "Email", value: profile.email, href: `mailto:${profile.email}` },
-  { label: "Phone", value: profile.phone, href: profile.phoneHref },
-];
+export function Hero({ content }: { content: Content }) {
+  const { profile, projects, ui } = content;
+  const contacts = [
+    { label: ui.email, value: profile.email, href: `mailto:${profile.email}` },
+    { label: ui.phone, value: profile.phone, href: profile.phoneHref },
+  ];
+  const stats = [
+    { label: ui.experience, value: profile.experience },
+    { label: ui.projects, value: String(projects.length) },
+    { label: ui.basedIn, value: profile.location },
+  ];
 
-const stats = [
-  { label: "Experience", value: profile.experience },
-  { label: "Projects", value: String(projects.length) },
-  { label: "Based in", value: profile.location },
-];
-
-export function Hero() {
   const { scrollY } = useScroll();
   // The portrait outruns the page, so it reads as the nearest thing in the scene.
   const portraitY = useTransform(scrollY, (v) => v * -0.12);
@@ -39,7 +39,7 @@ export function Hero() {
             >
               <Image
                 src="/profile.jpg"
-                alt={`Portrait of ${profile.name}`}
+                alt={`${ui.portraitOf} ${profile.name}`}
                 fill
                 priority
                 sizes="(min-width: 768px) 420px, 180px"
@@ -116,13 +116,10 @@ export function Hero() {
           </TiltCard>
 
           <div className="mt-6 flex flex-wrap gap-3">
-            <a href="/cv.pdf" download className="btn btn-primary">
-              <Download className="h-4 w-4" />
-              Download CV
-            </a>
+            <CvDownload ui={ui} buttonClassName="btn-primary" />
             <a href="#contact" className="btn btn-ghost">
               <Mail className="h-4 w-4" />
-              Get in touch
+              {ui.getInTouch}
             </a>
           </div>
 

@@ -46,6 +46,7 @@ function Layer({
         src={src}
         alt=""
         fill
+        quality={90}
         sizes="(min-width: 1024px) 105vw, 105svh"
         priority={priority}
         className={cn(
@@ -107,7 +108,7 @@ export function DuneScene({
         className="absolute inset-0 -z-10 bg-[linear-gradient(#c4c4c4,#a4a4a4_var(--ridge),#0b0b0b_calc(var(--ridge)+12rem))]"
       >
         {/* 0.278 is the height of the highest ridge as a share of the photo's width. */}
-        <div className="absolute left-1/2 top-[calc(var(--ridge)-0.278*var(--photo))] aspect-[1800/2701] w-[var(--photo)] -translate-x-1/2 [--photo:max(105vw,105svh)]">
+        <div className="absolute left-1/2 top-[calc(var(--ridge)-0.278*var(--photo))] aspect-[2560/3842] w-[var(--photo)] -translate-x-1/2 [--photo:max(105vw,105svh)]">
           {layers.map((layer, index) => (
             <Layer
               key={layer.src}
@@ -118,6 +119,7 @@ export function DuneScene({
             />
           ))}
         </div>
+        <div className="grain absolute inset-0" />
         {mode === "enter" ? (
           <div className="absolute inset-x-0 top-0 h-36 bg-gradient-to-b from-ground to-transparent" />
         ) : null}

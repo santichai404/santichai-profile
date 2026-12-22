@@ -20,6 +20,8 @@ export const experiences: Experience[] = [
       "Persona Health (Thai Health)",
       "Media Collection System (Thai Health)",
       "MOC Event (Ministry of Commerce)",
+      "GLAI KepKiao (TPSO)",
+      "Company Website (SVOA)",
       "Company Website",
     ],
     duties: [

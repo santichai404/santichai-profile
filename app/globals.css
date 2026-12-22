@@ -32,6 +32,13 @@
     @apply bg-ground font-sans text-ink antialiased;
   }
 
+  /* Thai stacks vowels and tone marks above and below the line, so tight
+     Latin heading metrics would make them collide. */
+  :lang(th) :is(h1, h2, h3) {
+    letter-spacing: 0;
+    line-height: 1.35;
+  }
+
   ::selection {
     background: rgb(var(--signal) / 0.35);
   }
@@ -52,8 +59,15 @@
       inset 0 4px 4px rgb(197 194 194 / 0.22);
   }
 
+  /* Film grain at screen resolution. Hides banding in the dark gradients and
+     keeps the enlarged photo from looking soft. */
+  .grain {
+    background: url("/dunes/grain.png") 0 0 / 200px;
+    opacity: 0.35;
+  }
+
   .btn {
-    @apply focus-ring inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold transition duration-300 hover:-translate-y-0.5 active:translate-y-0 motion-reduce:transform-none motion-reduce:transition-none;
+    @apply focus-ring inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full px-5 py-3 text-sm font-semibold transition duration-300 hover:-translate-y-0.5 active:translate-y-0 motion-reduce:transform-none motion-reduce:transition-none;
   }
 
   .btn-primary {
