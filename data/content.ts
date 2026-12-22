@@ -84,6 +84,9 @@ const uiTh: Ui = {
 
 const profileTh: Profile = {
   ...profile,
+  name: "สันติชัย ยะระสิทธิ์",
+  firstName: "สันติชัย",
+  lastName: "ยะระสิทธิ์",
   tagline:
     "พัฒนาเว็บแอปพลิเคชันที่แก้ปัญหาจริงมากว่า 5 ปี ทั้งงานด้านสุขภาพ ภาครัฐ และองค์กร",
   summary:

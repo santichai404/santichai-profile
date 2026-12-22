@@ -1,7 +1,7 @@
 import { Inter } from "next/font/google";
 import { cn } from "@/lib/utils";
 import { profile } from "@/data/profile";
-import type { Locale } from "@/data/content";
+import { content, type Locale } from "@/data/content";
 import { MotionProvider } from "./motion/MotionProvider";
 
 const inter = Inter({
@@ -14,6 +14,7 @@ const personJsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
   name: profile.name,
+  alternateName: content.th.profile.name,
   jobTitle: profile.role,
   email: `mailto:${profile.email}`,
   telephone: profile.phoneHref,
