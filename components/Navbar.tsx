@@ -6,17 +6,18 @@ import { AnimatePresence, motion, useScroll } from "motion/react";
 import { CvDownload, cvFiles } from "./CvDownload";
 import { Container } from "./ui/Container";
 import { cn } from "@/lib/utils";
-import { profile } from "@/data/profile";
+import type { Content } from "@/data/content";
+import { LanguageSwitch } from "./LanguageSwitch";
 
-const navLinks = [
-  { label: "About", href: "#about" },
-  { label: "Stack", href: "#skills" },
-  { label: "Work", href: "#experience" },
-  { label: "Projects", href: "#projects" },
-  { label: "Contact", href: "#contact" },
-];
-
-export function Navbar() {
+export function Navbar({ content }: { content: Content }) {
+  const { profile, ui, locale } = content;
+  const navLinks = [
+    { label: ui.about, href: "#about" },
+    { label: ui.stack, href: "#skills" },
+    { label: ui.work, href: "#experience" },
+    { label: ui.projects, href: "#projects" },
+    { label: ui.contact, href: "#contact" },
+  ];
   const [open, setOpen] = useState(false);
   // Section picked in the mobile menu, visited once the menu has closed.
   const pending = useRef<string | null>(null);
@@ -40,7 +41,7 @@ export function Navbar() {
             <a href="#home" className="focus-ring rounded font-bold">
               {profile.firstName}
             </a>
-            <nav aria-label="Main" className="hidden items-center gap-7 md:flex">
+            <nav aria-label={ui.mainNav} className="hidden items-center gap-5 lg:gap-7 md:flex">
               {navLinks.map((link) => (
                 <a
                   key={link.href}
@@ -55,21 +56,25 @@ export function Navbar() {
                 </a>
               ))}
             </nav>
-            <CvDownload
-              label="CV"
-              align="right"
-              className="hidden md:block"
-              buttonClassName="btn-primary h-10 px-4 py-0"
-            />
-            <button
-              type="button"
-              onClick={() => setOpen((v) => !v)}
-              aria-label={open ? "Close menu" : "Open menu"}
-              aria-expanded={open}
-              className="focus-ring inline-flex h-10 w-10 items-center justify-center rounded-full md:hidden"
-            >
-              {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-            </button>
+            <div className="flex items-center gap-2">
+              <LanguageSwitch locale={locale} label={ui.language} />
+              <CvDownload
+                ui={ui}
+                label="CV"
+                align="right"
+                className="hidden md:block"
+                buttonClassName="btn-primary h-10 px-4 py-0"
+              />
+              <button
+                type="button"
+                onClick={() => setOpen((v) => !v)}
+                aria-label={open ? ui.closeMenu : ui.openMenu}
+                aria-expanded={open}
+                className="focus-ring inline-flex h-10 w-10 items-center justify-center rounded-full md:hidden"
+              >
+                {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+              </button>
+            </div>
           </div>
 
           {/* Removing the tapped link cancels the browser's own smooth scroll,
@@ -84,7 +89,7 @@ export function Navbar() {
           >
             {open ? (
               <motion.nav
-                aria-label="Main"
+                aria-label={ui.mainNav}
                 initial={{ height: 0, opacity: 0 }}
                 animate={{ height: "auto", opacity: 1 }}
                 exit={{ height: 0, opacity: 0 }}
@@ -106,7 +111,7 @@ export function Navbar() {
                       {link.label}
                     </a>
                   ))}
-                  {cvFiles.map((file, index) => (
+                  {cvFiles(ui).map((file, index) => (
                     <a
                       key={file.href}
                       href={file.href}

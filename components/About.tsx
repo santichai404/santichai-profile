@@ -1,21 +1,22 @@
 import { Reveal } from "./motion/Reveal";
 import { TiltCard } from "./motion/TiltCard";
-import { profile } from "@/data/profile";
+import type { Content } from "@/data/content";
 
-// Experience and location are already in the hero.
-const facts = [
-  { label: "Education", value: profile.education },
-  { label: "Availability", value: profile.availability },
-  { label: "Nationality", value: profile.nationality },
-  { label: "Age", value: String(profile.age) },
-];
+export function About({ content }: { content: Content }) {
+  const { profile, ui } = content;
+  // Experience and location are already in the hero.
+  const facts = [
+    { label: ui.education, value: profile.education },
+    { label: ui.availability, value: profile.availability },
+    { label: ui.nationality, value: profile.nationality },
+    { label: ui.age, value: String(profile.age) },
+  ];
 
-export function About() {
   return (
     <section id="about">
       <Reveal>
         <TiltCard className="glass p-6 sm:p-8">
-          <h2 className="text-xl font-bold">About</h2>
+          <h2 className="text-xl font-bold">{ui.about}</h2>
           <p className="mt-4 leading-relaxed text-muted">{profile.summary}</p>
           <dl className="mt-6 space-y-3 border-t border-line pt-5 text-sm">
             {facts.map((fact) => (

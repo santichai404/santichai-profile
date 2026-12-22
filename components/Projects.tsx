@@ -8,9 +8,11 @@ import { Chip } from "./ui/Chip";
 import { Reveal } from "./motion/Reveal";
 import { TiltCard } from "./motion/TiltCard";
 import { ProjectDialog } from "./ProjectDialog";
-import { projects, type Project } from "@/data/projects";
+import type { Content } from "@/data/content";
+import type { Project } from "@/data/projects";
 
-export function Projects() {
+export function Projects({ content }: { content: Content }) {
+  const { projects, ui } = content;
   const [selected, setSelected] = useState<Project | null>(null);
   // The card that opened the dialog, so focus can return to it on close.
   const triggerRef = useRef<HTMLButtonElement | null>(null);
@@ -20,7 +22,7 @@ export function Projects() {
       <Container>
         <Reveal>
           <h2 className="text-[clamp(2.25rem,6vw,4.5rem)] font-bold leading-none tracking-[-0.04em]">
-            Projects
+            {ui.projects}
           </h2>
         </Reveal>
         <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -65,6 +67,7 @@ export function Projects() {
 
       <ProjectDialog
         project={selected}
+        closeLabel={ui.close}
         onClose={() => setSelected(null)}
         onCloseAutoFocus={() => triggerRef.current?.focus({ preventScroll: true })}
       />

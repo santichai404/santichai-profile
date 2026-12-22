@@ -20,7 +20,7 @@ const config: Config = {
         "on-sky": token("on-sky"),
       },
       fontFamily: {
-        sans: ["var(--font-inter)", "system-ui", "sans-serif"],
+        sans: ["var(--font-inter)", "var(--font-thai, system-ui)", "system-ui", "sans-serif"],
       },
       maxWidth: {
         container: "1200px",

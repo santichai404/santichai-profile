@@ -1,18 +1,16 @@
 import { Reveal } from "./motion/Reveal";
 import { TiltCard } from "./motion/TiltCard";
 import { TechIcon } from "./icons/TechIcon";
-import { skillCategories } from "@/data/skills";
+import type { Content } from "@/data/content";
 
-const LANGUAGES = "Languages";
-const stack = skillCategories.filter((c) => c.name !== LANGUAGES);
-const languages = skillCategories.find((c) => c.name === LANGUAGES);
+export function Skills({ content }: { content: Content }) {
+  const { stack, languages, ui } = content;
 
-export function Skills() {
   return (
     <section id="skills" className="space-y-4">
       <Reveal>
         <TiltCard className="glass p-6 sm:p-8">
-          <h2 className="text-xl font-bold">Stack</h2>
+          <h2 className="text-xl font-bold">{ui.stack}</h2>
           {stack.map((category) => (
             <div key={category.name} className="mt-6">
               <h3 className="text-sm text-muted">{category.name}</h3>
@@ -37,12 +35,12 @@ export function Skills() {
         </TiltCard>
       </Reveal>
 
-      {languages ? (
+      {languages.length > 0 ? (
         <Reveal>
           <TiltCard className="glass p-6 sm:p-8">
-            <h2 className="text-xl font-bold">Programming languages</h2>
+            <h2 className="text-xl font-bold">{ui.programmingLanguages}</h2>
             <ul className="mt-4 grid list-inside list-disc grid-cols-2 gap-2 marker:text-signal">
-              {languages.skills.map((skill) => (
+              {languages.map((skill) => (
                 <li key={skill}>{skill}</li>
               ))}
             </ul>

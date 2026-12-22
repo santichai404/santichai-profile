@@ -8,10 +8,12 @@ import type { Project } from "@/data/projects";
 
 export function ProjectDialog({
   project,
+  closeLabel,
   onClose,
   onCloseAutoFocus,
 }: {
   project: Project | null;
+  closeLabel: string;
   onClose: () => void;
   /**
    * Where focus should land once the dialog closes. Radix restores focus to
@@ -72,7 +74,7 @@ export function ProjectDialog({
                   ))}
                 </ul>
                 <Dialog.Close
-                  aria-label="Close"
+                  aria-label={closeLabel}
                   className="icon-btn absolute right-4 top-4 sm:right-6 sm:top-6"
                 >
                   <X className="h-5 w-5" />

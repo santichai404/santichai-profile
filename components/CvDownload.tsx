@@ -4,31 +4,34 @@ import { useEffect, useId, useRef, useState } from "react";
 import { ChevronDown, Download } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { cn } from "@/lib/utils";
+import type { Ui } from "@/data/content";
 
 /** Both files come from scripts/build-cv.mjs. */
-export const cvFiles = [
+export const cvFiles = (ui: Ui) => [
   {
     href: "/cv.pdf",
     filename: "Santichai-Yarasit-CV.pdf",
-    label: "Design CV",
-    hint: "Dark, best on screen",
+    label: ui.designCv,
+    hint: ui.designCvHint,
   },
   {
     href: "/cv-print.pdf",
     filename: "Santichai-Yarasit-CV-print.pdf",
-    label: "Black and white CV",
-    hint: "White page, best for printing",
+    label: ui.printCv,
+    hint: ui.printCvHint,
   },
 ];
 
 /** A button that opens a choice of CV files. */
 export function CvDownload({
-  label = "Download CV",
+  ui,
+  label = ui.downloadCv,
   className,
   buttonClassName,
   placement = "bottom",
   align = "left",
 }: {
+  ui: Ui;
   label?: string;
   className?: string;
   buttonClassName?: string;
@@ -76,7 +79,7 @@ export function CvDownload({
         type="button"
         aria-expanded={open}
         aria-controls={open ? panelId : undefined}
-        aria-label={label === "Download CV" ? undefined : `Download ${label}`}
+        aria-label={label === ui.downloadCv ? undefined : ui.downloadCv}
         onClick={() => setOpen((v) => !v)}
         className={cn("btn", buttonClassName)}
       >
@@ -105,7 +108,7 @@ export function CvDownload({
               placement === "top" ? "origin-bottom" : "origin-top"
             )}
           >
-            {cvFiles.map((file) => (
+            {cvFiles(ui).map((file) => (
               <li key={file.href}>
                 <a
                   href={file.href}

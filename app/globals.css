@@ -32,6 +32,13 @@
     @apply bg-ground font-sans text-ink antialiased;
   }
 
+  /* Thai stacks vowels and tone marks above and below the line, so tight
+     Latin heading metrics would make them collide. */
+  :lang(th) :is(h1, h2, h3) {
+    letter-spacing: 0;
+    line-height: 1.35;
+  }
+
   ::selection {
     background: rgb(var(--signal) / 0.35);
   }
