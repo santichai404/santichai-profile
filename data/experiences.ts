@@ -22,7 +22,6 @@ export const experiences: Experience[] = [
       "MOC Event (Ministry of Commerce)",
       "GLAI KepKiao (TPSO)",
       "Company Website (SVOA)",
-      "Company Website",
     ],
     duties: [
       "Build responsive user interfaces and server-side functionality to support business requirements.",
