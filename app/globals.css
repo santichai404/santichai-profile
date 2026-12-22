@@ -3,41 +3,29 @@
 @tailwind utilities;
 
 @layer base {
-  /* Instrument palette.
-     Channel triplets, not hex, so Tailwind's <alpha-value> works.
-     Dark is the default; .light overrides it. */
+  /* Dunes palette. Channel triplets, not hex, so Tailwind's <alpha-value> works. */
   :root {
-    --ground: 11 16 20; /* #0B1014 */
-    --panel: 18 26 32; /* #121A20 */
-    --panel-2: 24 35 43; /* #18232B */
-    --line: 30 42 51; /* #1E2A33 */
-    --line-strong: 43 58 69; /* #2B3A45 */
-    --ink: 220 229 234; /* #DCE5EA */
-    --muted: 120 137 148; /* #788994 */
-    --signal: 255 107 53; /* #FF6B35 */
-    --signal-ink: 255 107 53; /* #FF6B35 */
-    --data: 95 211 196; /* #5FD3C4 */
-    --data-ink: 95 211 196; /* #5FD3C4 */
-    --on-signal: 11 16 20; /* #0B1014 */
-  }
+    --ground: 11 11 11; /* #0B0B0B */
+    --panel: 0 0 0; /* #000000 */
+    --glass: 28 28 28; /* #1C1C1C, raised cards, and glass over the dunes */
+    --glass-lit: 66 66 66; /* #424242, glass while the bright sky passes behind it */
+    --line: 58 58 58; /* #3A3A3A */
+    --rim: 140 140 140; /* #8C8C8C, glass border from the Figma file */
+    --ink: 255 253 253; /* #FFFDFD */
+    --muted: 184 182 182; /* #B8B6B6 */
+    --signal: 255 209 71; /* #FFD147 */
+    --on-signal: 11 11 11; /* #0B0B0B */
+    --sky: 150 150 150; /* #969696, the sky at its darkest behind text */
+    --on-sky: 11 11 11; /* #0B0B0B */
 
-  .light {
-    --ground: 244 246 247; /* #F4F6F7 */
-    --panel: 255 255 255; /* #FFFFFF */
-    --panel-2: 237 241 243; /* #EDF1F3 */
-    --line: 220 227 230; /* #DCE3E6 */
-    --line-strong: 195 206 212; /* #C3CED4 */
-    --ink: 11 16 20; /* #0B1014 */
-    --muted: 90 107 117; /* #5A6B75 */
-    --signal: 229 80 27; /* #E5501B */
-    --signal-ink: 194 65 12; /* #C2410C */
-    --data: 13 114 104; /* #0D7268 */
-    --data-ink: 13 114 104; /* #0D7268 */
-    --on-signal: 11 16 20; /* #0B1014 */
+    /* Where the dune ridge crosses a scene. Text above it is dark, text below
+       it is light, so layout and artwork must share this one value. */
+    --ridge: max(56svh, 31rem);
   }
 
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
   }
 
   body {
@@ -45,7 +33,7 @@
   }
 
   ::selection {
-    background: rgb(var(--signal) / 0.25);
+    background: rgb(var(--signal) / 0.35);
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -55,18 +43,39 @@
   }
 }
 
+@layer components {
+  /* Frosted card, values from the Figma file. */
+  .glass {
+    @apply rounded-[20px] border border-rim/70 bg-black/65 backdrop-blur-[10px];
+    box-shadow:
+      inset 0 -4px 4px rgb(0 0 0 / 0.25),
+      inset 0 4px 4px rgb(197 194 194 / 0.22);
+  }
+
+  .btn {
+    @apply focus-ring inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold transition duration-300 hover:-translate-y-0.5 active:translate-y-0 motion-reduce:transform-none motion-reduce:transition-none;
+  }
+
+  .btn-primary {
+    @apply bg-signal text-on-signal hover:shadow-[0_10px_30px_-8px_rgb(var(--signal)/0.6)];
+  }
+
+  .btn-ghost {
+    @apply border border-rim/70 bg-black/60 text-ink hover:border-ink;
+  }
+
+  .icon-btn {
+    @apply focus-ring inline-flex h-11 w-11 items-center justify-center rounded-full border border-rim/70 bg-black/60 text-ink transition duration-300 hover:-translate-y-0.5 hover:border-ink motion-reduce:transform-none motion-reduce:transition-none;
+  }
+}
+
 @layer utilities {
-  /* Mono label. Sets no colour — callers pick text-muted or text-signal-ink,
-     otherwise the two colour utilities collide unpredictably. */
-  .label {
-    @apply font-mono text-[10px] font-medium uppercase tracking-[0.16em];
-  }
-
-  .nums {
-    font-variant-numeric: tabular-nums;
-  }
-
   .focus-ring {
-    @apply outline-none focus-visible:ring-2 focus-visible:ring-signal focus-visible:ring-offset-2 focus-visible:ring-offset-ground;
+    @apply outline-none focus-visible:ring-2 focus-visible:ring-signal focus-visible:ring-offset-2 focus-visible:ring-offset-black;
+  }
+
+  /* Scroll and pointer transforms are inline styles, so opting out needs !important. */
+  .motion-still {
+    @apply motion-reduce:!transform-none motion-reduce:!opacity-100;
   }
 }

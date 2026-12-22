@@ -34,19 +34,21 @@ const hex = ([r, g, b]) =>
 // [foreground, background, minimum ratio, why]
 const PAIRS = [
   ["ink", "ground", 4.5, "body text on the page"],
-  ["ink", "panel", 4.5, "body text on cards"],
+  ["ink", "glass", 4.5, "body text on glass cards"],
+  ["ink", "panel", 4.5, "body text on the Work panel"],
   ["muted", "ground", 4.5, "secondary prose on the page"],
-  ["muted", "panel", 4.5, "secondary prose on cards"],
-  ["signal-ink", "ground", 4.5, "signal used as text"],
-  ["signal-ink", "panel", 4.5, "signal used as text on cards"],
-  ["data-ink", "ground", 4.5, "readout numbers on the page"],
-  ["data-ink", "panel", 4.5, "readout numbers on cards"],
+  ["muted", "glass", 4.5, "secondary prose on glass cards"],
+  ["muted", "panel", 4.5, "secondary prose on the Work panel"],
+  ["ink", "glass-lit", 4.5, "body text on glass over the sky"],
+  ["muted", "glass-lit", 4.5, "labels on glass over the sky"],
+  ["signal", "ground", 4.5, "accent text on the page"],
+  ["signal", "glass", 4.5, "accent text on glass cards"],
   ["on-signal", "signal", 4.5, "primary button label on its fill"],
-  ["signal", "ground", 3.0, "focus ring against the page"],
+  ["on-sky", "sky", 4.5, "hero text on the sky"],
 ];
 
 let failed = 0;
-for (const [selector, pattern] of [[":root (dark)", ":root"], [".light", "\\.light"]]) {
+for (const [selector, pattern] of [[":root", ":root"]]) {
   const tokens = palette(selector, pattern);
   console.log(`\n${selector}`);
   for (const [fg, bg, min, why] of PAIRS) {

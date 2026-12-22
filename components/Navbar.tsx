@@ -1,116 +1,127 @@
 "use client";
 
-import { useState, useEffect } from "react";
-import { Menu, X, Download } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { Download, Menu, X } from "lucide-react";
+import { AnimatePresence, motion, useScroll } from "motion/react";
 import { Container } from "./ui/Container";
-import { ThemeToggle } from "./ui/ThemeToggle";
-import { cn } from "@/lib/utils";
 import { profile } from "@/data/profile";
 
 const navLinks = [
   { label: "About", href: "#about" },
   { label: "Stack", href: "#skills" },
-  { label: "Experience", href: "#experience" },
-  { label: "Work", href: "#projects" },
+  { label: "Work", href: "#experience" },
+  { label: "Projects", href: "#projects" },
   { label: "Contact", href: "#contact" },
 ];
 
 export function Navbar() {
-  const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  // Section picked in the mobile menu, visited once the menu has closed.
+  const pending = useRef<string | null>(null);
+  const { scrollYProgress } = useScroll();
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 20);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
-  const monogram = `${profile.firstName[0]}${profile.lastName[0]}`;
+    if (!open) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
 
   return (
-    <header
-      className={cn(
-        "fixed inset-x-0 top-0 z-50 transition-colors duration-300",
-        scrolled
-          ? "border-b border-line bg-ground/80 backdrop-blur-md"
-          : "border-b border-transparent bg-transparent"
-      )}
-    >
-      <Container className="flex h-16 items-center justify-between gap-4">
-        <a
-          href="#home"
-          className="focus-ring inline-flex items-center gap-2 font-mono text-sm font-medium tracking-[0.1em] text-ink"
-        >
-          <span
-            aria-hidden="true"
-            className="h-1.5 w-1.5 rounded-full bg-signal"
-          />
-          {monogram}
-        </a>
-
-        <nav className="hidden items-center gap-7 md:flex">
-          {navLinks.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              className="focus-ring label text-muted transition-colors hover:text-ink"
-            >
-              {link.label}
+    <header className="fixed inset-x-0 top-3 z-50">
+      <Container>
+        {/* Always dark, because it crosses both bright sky and black sand. */}
+        <div className="relative overflow-hidden rounded-[26px] border border-rim/50 bg-black/75 backdrop-blur-md">
+          <div className="flex h-[3.25rem] items-center justify-between gap-4 pl-5 pr-1.5">
+            <a href="#home" className="focus-ring rounded font-bold">
+              {profile.firstName}
             </a>
-          ))}
-        </nav>
-
-        <div className="flex items-center gap-2">
-          <ThemeToggle />
-          <a
-            href="/cv.pdf"
-            download
-            className="focus-ring hidden items-center gap-2 bg-signal px-4 py-2.5 font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-on-signal transition-opacity hover:opacity-90 md:inline-flex"
-          >
-            <Download className="h-3.5 w-3.5" />
-            CV
-          </a>
-          <button
-            type="button"
-            onClick={() => setOpen((v) => !v)}
-            aria-label={open ? "Close menu" : "Open menu"}
-            aria-expanded={open}
-            className="focus-ring inline-flex h-9 w-9 items-center justify-center border border-line text-ink md:hidden"
-          >
-            {open ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
-          </button>
-        </div>
-      </Container>
-
-      {open ? (
-        <div className="border-b border-line bg-ground md:hidden">
-          <Container className="flex flex-col py-2">
-            {navLinks.map((link, index) => (
-              <a
-                key={link.href}
-                href={link.href}
-                onClick={() => setOpen(false)}
-                className="focus-ring flex items-baseline gap-4 border-b border-line py-4 text-lg font-medium text-ink last:border-b-0"
-              >
-                <span className="label nums text-muted">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-                {link.label}
-              </a>
-            ))}
+            <nav aria-label="Main" className="hidden items-center gap-7 md:flex">
+              {navLinks.map((link) => (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  className="focus-ring group relative rounded py-1 text-sm text-muted transition-colors hover:text-ink"
+                >
+                  {link.label}
+                  <span
+                    aria-hidden="true"
+                    className="absolute inset-x-0 bottom-0 h-0.5 origin-left scale-x-0 bg-signal transition-transform duration-300 group-hover:scale-x-100 motion-reduce:transition-none"
+                  />
+                </a>
+              ))}
+            </nav>
             <a
               href="/cv.pdf"
               download
-              onClick={() => setOpen(false)}
-              className="focus-ring mt-4 mb-2 inline-flex items-center justify-center gap-2 bg-signal px-4 py-3 font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-on-signal"
+              className="focus-ring hidden h-10 items-center gap-2 rounded-full bg-signal px-4 text-sm font-semibold text-on-signal md:inline-flex"
             >
-              <Download className="h-3.5 w-3.5" />
-              Download CV
+              <Download className="h-4 w-4" />
+              CV
             </a>
-          </Container>
+            <button
+              type="button"
+              onClick={() => setOpen((v) => !v)}
+              aria-label={open ? "Close menu" : "Open menu"}
+              aria-expanded={open}
+              className="focus-ring inline-flex h-10 w-10 items-center justify-center rounded-full md:hidden"
+            >
+              {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            </button>
+          </div>
+
+          {/* Removing the tapped link cancels the browser's own smooth scroll,
+              so the jump waits for the menu to finish closing. */}
+          <AnimatePresence
+            onExitComplete={() => {
+              if (!pending.current) return;
+              document.querySelector(pending.current)?.scrollIntoView();
+              history.pushState(null, "", pending.current);
+              pending.current = null;
+            }}
+          >
+            {open ? (
+              <motion.nav
+                aria-label="Main"
+                initial={{ height: 0, opacity: 0 }}
+                animate={{ height: "auto", opacity: 1 }}
+                exit={{ height: 0, opacity: 0 }}
+                transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+                className="md:hidden"
+              >
+                <div className="flex flex-col px-5 pb-5">
+                  {navLinks.map((link) => (
+                    <a
+                      key={link.href}
+                      href={link.href}
+                      onClick={(event) => {
+                        event.preventDefault();
+                        pending.current = link.href;
+                        setOpen(false);
+                      }}
+                      className="focus-ring border-t border-line py-3.5 text-lg font-medium"
+                    >
+                      {link.label}
+                    </a>
+                  ))}
+                  <a href="/cv.pdf" download onClick={() => setOpen(false)} className="btn btn-primary mt-2">
+                    <Download className="h-4 w-4" />
+                    Download CV
+                  </a>
+                </div>
+              </motion.nav>
+            ) : null}
+          </AnimatePresence>
+
+          <motion.div
+            aria-hidden="true"
+            style={{ scaleX: scrollYProgress }}
+            className="absolute inset-x-0 bottom-0 h-0.5 origin-left bg-signal"
+          />
         </div>
-      ) : null}
+      </Container>
     </header>
   );
 }

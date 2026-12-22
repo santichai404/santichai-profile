@@ -2,11 +2,12 @@
 
 import { useRef, useState } from "react";
 import { ArrowUpRight } from "lucide-react";
-import { Section } from "./ui/Section";
-import { Reveal } from "./ui/Reveal";
+import { motion } from "motion/react";
+import { Container } from "./ui/Container";
 import { Chip } from "./ui/Chip";
+import { Reveal } from "./motion/Reveal";
+import { TiltCard } from "./motion/TiltCard";
 import { ProjectDialog } from "./ProjectDialog";
-import SpotlightCard from "./reactbits/SpotlightCard/SpotlightCard";
 import { projects, type Project } from "@/data/projects";
 
 export function Projects() {
@@ -15,74 +16,58 @@ export function Projects() {
   const triggerRef = useRef<HTMLButtonElement | null>(null);
 
   return (
-    <Section
-      id="projects"
-      label="Selected work"
-      count={`${String(projects.length).padStart(2, "0")} Projects`}
-      heading="Things I've built"
-      tone="panel"
-    >
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {projects.map((project, index) => {
-          const visibleTech = project.techStack.slice(0, 3);
-          const overflow = project.techStack.length - visibleTech.length;
-
-          return (
-            <Reveal key={project.name} delay={index * 0.04}>
-              <SpotlightCard
-                className="group h-full rounded-none border border-line bg-ground p-0 transition-colors hover:border-line-strong"
-                spotlightColor="rgba(255, 107, 53, 0.12)"
-              >
+    <section id="projects" className="py-24 sm:py-32">
+      <Container>
+        <Reveal>
+          <h2 className="text-[clamp(2.25rem,6vw,4.5rem)] font-bold leading-none tracking-[-0.04em]">
+            Projects
+          </h2>
+        </Reveal>
+        <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {projects.map((project, index) => (
+            <Reveal key={project.name} variant="flip" delay={(index % 3) * 0.1}>
+              <TiltCard max={7} className="group h-full rounded-[20px]">
+                {/* This surface is what grows into the dialog. */}
+                <motion.div
+                  layoutId={`project-${project.name}`}
+                  aria-hidden="true"
+                  style={{ borderRadius: 20 }}
+                  className="absolute inset-0 -z-10 border border-line bg-glass"
+                />
                 <button
                   type="button"
+                  aria-haspopup="dialog"
                   onClick={(event) => {
                     triggerRef.current = event.currentTarget;
                     setSelected(project);
                   }}
-                  className="focus-ring relative flex h-full w-full flex-col p-5 text-left"
+                  className="focus-ring relative flex h-full w-full flex-col rounded-[20px] p-6 text-left"
                 >
-                  <span
-                    aria-hidden="true"
-                    className="absolute left-0 top-5 bottom-5 w-px scale-y-0 bg-signal transition-transform duration-300 group-hover:scale-y-100 group-focus-within:scale-y-100"
-                  />
-
-                  <span className="flex items-start justify-between gap-3">
-                    <span className="label nums text-muted">
-                      {String(index + 1).padStart(2, "0")}
-                    </span>
-                    <ArrowUpRight className="h-4 w-4 shrink-0 text-muted transition-colors group-hover:text-signal-ink" />
-                  </span>
-
-                  <span className="label mt-4 block text-signal-ink">
+                  <span className="flex w-full items-start justify-between gap-3 text-sm text-muted">
                     {project.category}
+                    <ArrowUpRight className="h-5 w-5 shrink-0 transition duration-300 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-signal motion-reduce:transform-none motion-reduce:transition-none" />
                   </span>
-                  <span className="mt-1.5 block text-lg font-semibold tracking-[-0.015em] text-ink">
-                    {project.name}
-                  </span>
-                  <span className="mt-2.5 block flex-1 text-sm leading-[1.65] text-muted">
+                  <span className="mt-6 text-xl font-bold leading-snug">{project.name}</span>
+                  <span className="mt-2 flex-1 leading-relaxed text-muted">
                     {project.description}
                   </span>
-
-                  <span className="mt-5 flex flex-wrap gap-2">
-                    {visibleTech.map((tech) => (
+                  <span className="mt-6 flex flex-wrap gap-2">
+                    {project.techStack.map((tech) => (
                       <Chip key={tech}>{tech}</Chip>
                     ))}
-                    {overflow > 0 ? <Chip>+{overflow}</Chip> : null}
                   </span>
                 </button>
-              </SpotlightCard>
+              </TiltCard>
             </Reveal>
-          );
-        })}
-      </div>
+          ))}
+        </div>
+      </Container>
 
       <ProjectDialog
         project={selected}
-        onOpenChange={(open) => {
-          if (!open) setSelected(null);
-        }}
-        onCloseAutoFocus={() => triggerRef.current?.focus()}
+        onClose={() => setSelected(null)}
+        onCloseAutoFocus={() => triggerRef.current?.focus({ preventScroll: true })}
       />
-    </Section>
+    </section>
   );
 }

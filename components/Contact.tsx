@@ -1,99 +1,83 @@
-import { Mail, Download } from "lucide-react";
-import { Section } from "./ui/Section";
-import { Reveal } from "./ui/Reveal";
-import { SpecTable, type SpecRow } from "./ui/SpecTable";
+import { Download, Mail } from "lucide-react";
+import { Container } from "./ui/Container";
+import { DuneScene } from "./motion/DuneScene";
+import { Reveal } from "./motion/Reveal";
+import { TiltCard } from "./motion/TiltCard";
 import { GithubIcon, LinkedinIcon } from "./icons/BrandIcons";
 import { profile } from "@/data/profile";
 
-const methods: SpecRow[] = [
-  {
-    label: "Email",
-    value: (
-      <a
-        href={`mailto:${profile.email}`}
-        className="focus-ring font-mono text-xs text-data-ink underline-offset-4 hover:underline"
-      >
-        {profile.email}
-      </a>
-    ),
-  },
-  {
-    label: "Phone",
-    value: (
-      <a
-        href={profile.phoneHref}
-        className="focus-ring font-mono text-xs text-data-ink underline-offset-4 hover:underline"
-      >
-        {profile.phone}
-      </a>
-    ),
-  },
-  {
-    label: "Location",
-    value: <span className="font-mono text-xs text-muted">{profile.location}</span>,
-  },
+const methods = [
+  { label: "Email", value: profile.email, href: `mailto:${profile.email}` },
+  { label: "Phone", value: profile.phone, href: profile.phoneHref },
+  { label: "Location", value: profile.location },
+];
+
+const socials = [
+  { label: "GitHub", href: profile.socials.github, Icon: GithubIcon },
+  { label: "LinkedIn", href: profile.socials.linkedin, Icon: LinkedinIcon },
 ];
 
 export function Contact() {
   return (
-    <Section id="contact" label="Contact" tone="ground">
-      <div className="grid grid-cols-1 gap-12 lg:grid-cols-[1.1fr_1fr] lg:gap-20">
-        <Reveal>
-          <div>
-            <h2 className="max-w-[16ch] text-balance text-[clamp(28px,5vw,44px)] font-semibold leading-[1.08] tracking-[-0.03em] text-ink">
+    <DuneScene id="contact" mode="enter" className="min-h-svh pb-24">
+      <Container>
+        <div className="flex min-h-[var(--ridge)] flex-col justify-end pb-12 pt-44 text-on-sky">
+          <Reveal>
+            <h2 className="max-w-[13ch] text-balance text-[clamp(2.1rem,8vw,6rem)] font-bold leading-[1.02] tracking-[-0.04em]">
               Open to new opportunities.
             </h2>
-            <p className="mt-6 max-w-[52ch] text-base leading-[1.7] text-muted">
+            <p className="mt-5 max-w-[50ch] text-base font-medium leading-relaxed md:text-lg">
               Whether you have a question about a role, a project, or just want
               to say hi, I&apos;ll get back to you.
             </p>
-
-            <div className="mt-8 flex flex-wrap gap-3">
-              <a
-                href={`mailto:${profile.email}`}
-                className="focus-ring inline-flex items-center gap-2 bg-signal px-5 py-3 font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-on-signal transition-opacity hover:opacity-90"
-              >
+          </Reveal>
+        </div>
+        <Reveal>
+          <TiltCard className="glass grid max-w-3xl gap-8 p-6 sm:p-8 md:grid-cols-[1fr_auto] md:items-center">
+            <dl className="space-y-3">
+              {methods.map((method) => (
+                <div key={method.label} className="grid grid-cols-[5rem_1fr] gap-3">
+                  <dt className="text-muted">{method.label}</dt>
+                  <dd className="min-w-0">
+                    {method.href ? (
+                      <a
+                        href={method.href}
+                        className="focus-ring break-all rounded underline decoration-rim underline-offset-4 transition-colors hover:decoration-signal"
+                      >
+                        {method.value}
+                      </a>
+                    ) : (
+                      method.value
+                    )}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+            <div className="relative flex flex-wrap gap-3 md:max-w-[11rem]">
+              <a href={`mailto:${profile.email}`} className="btn btn-primary md:w-full">
                 <Mail className="h-4 w-4" />
                 Email me
               </a>
-              <a
-                href="/cv.pdf"
-                download
-                className="focus-ring inline-flex items-center gap-2 border border-line px-5 py-3 font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-ink transition-colors hover:border-line-strong hover:bg-panel"
-              >
+              <a href="/cv.pdf" download className="btn btn-ghost md:w-full">
                 <Download className="h-4 w-4" />
                 Download CV
               </a>
+              {socials.map(({ label, href, Icon }) => (
+                <a
+                  key={label}
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={label}
+                  className="icon-btn"
+                >
+                  <Icon className="h-4 w-4" />
+                </a>
+              ))}
             </div>
-          </div>
+          </TiltCard>
         </Reveal>
-
-        <Reveal delay={0.1}>
-          <div>
-            <SpecTable rows={methods} />
-            <div className="mt-6 flex gap-2">
-              <a
-                href={profile.socials.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="GitHub"
-                className="focus-ring inline-flex h-10 w-10 items-center justify-center border border-line text-muted transition-colors hover:border-line-strong hover:text-ink"
-              >
-                <GithubIcon className="h-4 w-4" />
-              </a>
-              <a
-                href={profile.socials.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="LinkedIn"
-                className="focus-ring inline-flex h-10 w-10 items-center justify-center border border-line text-muted transition-colors hover:border-line-strong hover:text-ink"
-              >
-                <LinkedinIcon className="h-4 w-4" />
-              </a>
-            </div>
-          </div>
-        </Reveal>
-      </div>
-    </Section>
+      </Container>
+    </DuneScene>
   );
 }
